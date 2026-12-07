@@ -1,0 +1,10 @@
+{
+  "name": "wov-setup-creator",
+  "private": true,
+  "type": "module",
+  "description": "Wolvesville setup creator: static page plus a Cloudflare Worker that serves it and the role catalog.",
+  "scripts": {
+    "build": "node scripts/build-worker.mjs",
+    "test": "node test/worker.test.mjs"
+  }
+}

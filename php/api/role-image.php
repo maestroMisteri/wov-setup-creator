@@ -13,6 +13,16 @@ if ($source === null) {
     exit;
 }
 
+// Disk cache: the Wolvesville CDN is only hit once per image for a week.
+$cacheBase = sys_get_temp_dir() . '/wov-img-' . md5($source);
+if (is_file($cacheBase . '.bin') && is_file($cacheBase . '.type') && time() - filemtime($cacheBase . '.type') < 604800) {
+    header('Content-Type: ' . file_get_contents($cacheBase . '.type'));
+    header('Cache-Control: public, max-age=86400');
+    header('X-Content-Type-Options: nosniff');
+    readfile($cacheBase . '.bin');
+    exit;
+}
+
 // Follow up to three redirects, re-checking each target against the allowed hosts.
 $current = $source;
 $response = null;
@@ -38,6 +48,8 @@ if (!$response['ok'] || $response['status'] !== 200 || !in_array($response['type
     exit;
 }
 
+file_put_contents($cacheBase . '.bin', $response['body'], LOCK_EX);
+file_put_contents($cacheBase . '.type', $response['type'], LOCK_EX);
 header('Content-Type: ' . $response['type']);
 header('Cache-Control: public, max-age=86400');
 header('X-Content-Type-Options: nosniff');

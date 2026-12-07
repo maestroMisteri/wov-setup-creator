@@ -1,1 +1,3 @@
 outputs/
+dist/static/
+dist/*.zip

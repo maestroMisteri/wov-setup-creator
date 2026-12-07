@@ -1,0 +1,5 @@
+Options -Indexes
+RewriteEngine On
+RewriteRule ^api/roles$ api/roles.php [L]
+RewriteRule ^api/role-image$ api/role-image.php [L,QSA]
+AddType image/webp .webp

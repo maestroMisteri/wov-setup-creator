@@ -4,7 +4,9 @@
   "type": "module",
   "description": "Wolvesville setup creator: static page plus a Cloudflare Worker that serves it and the role catalog.",
   "scripts": {
-    "build": "node scripts/build-worker.mjs",
+    "build": "node scripts/build-worker.mjs && node scripts/build-static.mjs",
+    "build_worker": "node scripts/build-worker.mjs",
+    "build_static": "node scripts/build-static.mjs",
     "test": "node test/worker.test.mjs"
   }
 }

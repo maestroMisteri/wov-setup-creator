@@ -1,3 +1,4 @@
 outputs/
 dist/static/
 dist/*.zip
+dist/role-image.php

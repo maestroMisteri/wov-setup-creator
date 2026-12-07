@@ -3,8 +3,8 @@
 # Antes de ejecutarlo, rellena los datos de la sección FTP del panel.
 # La contraseña se pide al ejecutarlo y no se guarda en el archivo.
 
-$ftpHost   = 'maestromisteri'        # p. ej. hl1153.dinaserver.com (panel > FTP)
-$ftpUser   = 'hl1153.dinaserver.com'         # usuario FTP del panel
+$ftpHost   = 'hl1153.dinaserver.com'        # p. ej. hl1153.dinaserver.com (panel > FTP)
+$ftpUser   = 'maestromisteri'         # usuario FTP del panel
 $remoteDir = 'www/wov-setup-creator'  # ruta dentro de la cuenta (la carpeta raíz del FTP)
 $localDir  = Join-Path $PSScriptRoot '..\dist\static'
 

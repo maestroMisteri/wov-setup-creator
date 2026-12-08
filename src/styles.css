@@ -121,3 +121,6 @@ body.simple-mode [data-export="full"]{display:none!important}
 
 .saved-io{padding:10px 16px 0;display:flex;gap:8px;justify-content:flex-end}
 .saved-io button{appearance:none;border:0;border-radius:9px;padding:8px 12px;background:#516066;color:#fff;font-size:12px;font-weight:700;cursor:pointer}
+
+.saved-io{flex-wrap:wrap}
+.saved-import-text{flex:1 1 100%;min-height:64px;resize:vertical;border:1px solid var(--line);border-radius:9px;background:#242a2d;color:var(--text);padding:8px 10px;font:inherit;font-size:12px}

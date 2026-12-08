@@ -115,3 +115,6 @@ body.simple-mode [data-export="full"]{display:none!important}
 
 .slot.combo-cut{border-top-right-radius:0;border-bottom-right-radius:0;border-right-width:0}
 .slot.combo-cont{border-top-left-radius:0;border-bottom-left-radius:0;border-left-width:0}
+
+.slot.multi-slot>.multi-role-slot.combo-slot .multi-role-item{height:40%;width:auto;aspect-ratio:1/1;flex:0 0 auto}
+.slot.multi-slot>.multi-role-slot.combo-slot.combo-many .multi-role-item{height:26%}

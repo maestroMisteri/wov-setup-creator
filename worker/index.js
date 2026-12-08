@@ -144,6 +144,55 @@ async function rolesResponse(request, env, ctx) {
   }
 }
 
+let roleIconCache = null;
+let roleIconCachedAt = 0;
+let roleIconFailedAt = 0;
+
+async function roleIconsResponse(request, env, ctx) {
+  if (!env.WOLVESVILLE_API_KEY) {
+    return Response.json({ error: 'Role catalog is temporarily unavailable.' }, { status: 503 });
+  }
+  const cacheKey = new Request(new URL('/api/role-icons', request.url), { method: 'GET' });
+  const edgeCached = await caches.default.match(cacheKey);
+  if (edgeCached) return edgeCached;
+  if (roleIconCache && Date.now() - roleIconCachedAt < 5 * 60 * 1000) {
+    return new Response(roleIconCache, { headers: jsonHeaders });
+  }
+  if (roleIconFailedAt && Date.now() - roleIconFailedAt < ROLE_CATALOG_FAILURE_TTL_MS) {
+    return catalogUnavailable();
+  }
+  try {
+    const upstream = await fetch('https://api.wolvesville.com/items/roleIcons', {
+      signal: AbortSignal.timeout(10000),
+      headers: {
+        Authorization: `Bot ${env.WOLVESVILLE_API_KEY}`,
+        Accept: 'application/json',
+        'Content-Type': 'application/json',
+      },
+    });
+    if (!upstream.ok) throw new Error(`Wolvesville role icons returned ${upstream.status}`);
+    const contentType = (upstream.headers.get('Content-Type') || '').split(';', 1)[0].trim().toLowerCase();
+    if (contentType !== 'application/json') throw new Error('Invalid Wolvesville role icons content type');
+    const list = await readLimitedJson(upstream, MAX_CATALOG_BYTES);
+    if (!Array.isArray(list)) throw new Error('Invalid Wolvesville role icons response');
+    const icons = list.flatMap(item => {
+      if (typeof item?.roleId !== 'string') return [];
+      const image = allowedImageUrl(item.image?.url);
+      if (!image) return [];
+      return [{ roleId: item.roleId, src: `/api/role-image?url=${encodeURIComponent(image.href)}` }];
+    });
+    roleIconCache = JSON.stringify({ icons });
+    roleIconCachedAt = Date.now();
+    roleIconFailedAt = 0;
+    const response = new Response(roleIconCache, { headers: jsonHeaders });
+    ctx.waitUntil(caches.default.put(cacheKey, response.clone()));
+    return response;
+  } catch {
+    roleIconFailedAt = Date.now();
+    return catalogUnavailable();
+  }
+}
+
 function catalogUnavailable() {
   return Response.json(
     { error: 'Role catalog is temporarily unavailable.' },
@@ -225,6 +274,7 @@ export default {
     if (path === '/evil-alliance.png') return assetResponse(EVIL_ALLIANCE_PNG, 'image/png');
     if (path.startsWith('/icons/')) return iconResponse(path);
     if (path === '/api/roles') return rolesResponse(request, env, ctx);
+    if (path === '/api/role-icons') return roleIconsResponse(request, env, ctx);
     if (path === '/api/role-image') return imageResponse(request);
     return new Response('Not found', { status: 404 });
   },

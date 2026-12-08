@@ -118,3 +118,6 @@ body.simple-mode [data-export="full"]{display:none!important}
 
 .slot.multi-slot>.multi-role-slot.combo-slot .multi-role-item{height:40%;width:auto;aspect-ratio:1/1;flex:0 0 auto}
 .slot.multi-slot>.multi-role-slot.combo-slot.combo-many .multi-role-item{height:26%}
+
+.saved-io{padding:10px 16px 0;display:flex;gap:8px;justify-content:flex-end}
+.saved-io button{appearance:none;border:0;border-radius:9px;padding:8px 12px;background:#516066;color:#fff;font-size:12px;font-weight:700;cursor:pointer}

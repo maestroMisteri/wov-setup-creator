@@ -108,3 +108,7 @@ body.simple-mode [data-export="full"]{display:none!important}
 
 .saved-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;flex:1;min-width:0}
 .saved-row.with-thumb .saved-meta{flex:none;width:100%}
+
+.combo-option-box{margin-bottom:8px;padding:8px;border:2px dashed #66757b;border-radius:12px;background:#242a2d}
+.combo-option-label{margin-bottom:6px;font-size:11px;font-weight:700;color:#f2f2f2}
+.combo-option-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}

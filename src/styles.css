@@ -122,4 +122,3 @@ body.simple-mode [data-export="full"]{display:none!important}
 
 
 .setup-io{margin-left:auto;display:flex;gap:9px}
-.import-setup-text{display:block;width:100%;box-sizing:border-box;min-height:120px;margin:12px 0;resize:vertical;border:1px solid var(--line);border-radius:9px;background:#242a2d;color:var(--text);padding:8px 10px;font:inherit;font-size:12px}

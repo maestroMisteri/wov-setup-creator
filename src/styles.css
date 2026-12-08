@@ -37,10 +37,10 @@
 .slot-pool-body .pool-editor>summary{display:none}
 
 .topbar-right{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:flex-end}
-.detail-toggle{appearance:none;display:inline-flex;align-items:center;gap:9px;border:1px solid var(--line);background:#181322;color:var(--text);border-radius:99px;padding:7px 12px;font-size:12px;font-weight:700;cursor:pointer}
-.switch-track{position:relative;width:34px;height:20px;border-radius:99px;background:#3a3350;transition:.15s}
+.detail-toggle{appearance:none;display:inline-flex;align-items:center;gap:9px;border:1px solid #000;background:#516066;color:#fff;border-radius:99px;padding:7px 12px;font-size:12px;font-weight:700;cursor:pointer}
+.switch-track{position:relative;width:34px;height:20px;border-radius:99px;background:#3a4348;transition:.15s}
 .switch-knob{position:absolute;top:3px;left:3px;width:14px;height:14px;border-radius:50%;background:#fff;transition:.15s}
-.detail-toggle[aria-checked="true"] .switch-track{background:linear-gradient(135deg,#7650d2,var(--accent))}
+.detail-toggle[aria-checked="true"] .switch-track{background:#66757b}
 .detail-toggle[aria-checked="true"] .switch-knob{transform:translateX(14px)}
 body.simple-mode #tab-details,body.simple-mode #tab-bans,body.simple-mode #panel-details,body.simple-mode #panel-bans,body.simple-mode .pool-editors{display:none!important}
 body.simple-mode .tabs{grid-template-columns:repeat(2,1fr)}
@@ -72,13 +72,13 @@ body.simple-mode [data-export="full"]{display:none!important}
 
 .saved-form{display:flex;gap:8px;padding:12px 16px;border-bottom:1px solid var(--line)}
 .saved-form input{flex:1;min-width:0;border:1px solid var(--line);border-radius:9px;background:#100d18;color:var(--text);padding:8px 10px;font:inherit;font-size:12px}
-.saved-form button{appearance:none;border:0;border-radius:9px;padding:8px 12px;background:#2a233a;color:var(--text);font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap}
+.saved-form button{appearance:none;border:0;border-radius:9px;padding:8px 12px;background:#516066;color:#fff;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap}
 .saved-list{padding:12px 16px;display:grid;gap:8px;max-height:55vh;overflow:auto}
 .saved-empty{margin:0;color:var(--muted);font-size:12px}
 .saved-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 10px;border:1px solid var(--line);border-radius:11px;background:#211b31}
 .saved-name{flex:1;min-width:120px;font-size:13px;font-weight:700}
 .saved-date{color:var(--muted);font-size:11px}
-.saved-row button{appearance:none;border:0;border-radius:9px;padding:6px 10px;background:#2a233a;color:var(--text);font-size:12px;font-weight:700;cursor:pointer}
+.saved-row button{appearance:none;border:0;border-radius:9px;padding:6px 10px;background:#516066;color:#fff;font-size:12px;font-weight:700;cursor:pointer}
 
 .slot.multi-slot>.multi-role-slot.combo-slot{display:flex;grid-template-columns:none;flex-wrap:wrap;align-items:center;justify-content:center;align-content:center;gap:2px 3px;padding:9%}
 .slot.multi-slot>.multi-role-slot.combo-slot .multi-role-item{width:31%;flex:0 0 auto}
@@ -86,19 +86,19 @@ body.simple-mode [data-export="full"]{display:none!important}
 .combo-panel{margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid var(--line)}
 .combo-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;font-size:12px;font-weight:700}
 .combo-sizes{display:flex;gap:4px}
-.combo-sizes button{appearance:none;border:1px solid var(--line);border-radius:8px;background:#211b31;color:var(--text);padding:4px 10px;font-weight:700;cursor:pointer}
-.combo-sizes button.active{background:linear-gradient(135deg,#7650d2,var(--accent));color:#fff}
+.combo-sizes button{appearance:none;border:1px solid #000;border-radius:8px;background:#516066;color:#fff;padding:4px 10px;font-weight:700;cursor:pointer}
+.combo-sizes button.active{background:#66757b;outline:2px solid #f4f4f4;outline-offset:-4px}
 .combo-hint{margin:0 0 8px;color:var(--muted);font-size:11px}
 .combo-options{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
-.combo-option{display:flex;align-items:center;gap:6px;padding:5px 8px;border:1px solid var(--line);border-radius:9px;background:#211b31;font-size:11px}
-.combo-option button{appearance:none;border:0;border-radius:99px;width:18px;height:18px;background:#2a233a;color:var(--text);cursor:pointer;line-height:1;padding:0}
+.combo-option{display:flex;align-items:center;gap:6px;padding:5px 8px;border:1px solid #000;border-radius:9px;background:#3a4348;font-size:11px}
+.combo-option button{appearance:none;border:0;border-radius:99px;width:18px;height:18px;background:#516066;color:#fff;cursor:pointer;line-height:1;padding:0}
 .combo-option-sep{color:var(--muted);font-weight:700}
 
 .saved-toolbar{padding:10px 16px 0;display:flex;justify-content:flex-end}
-.saved-show-toggle{appearance:none;border:1px solid var(--line);border-radius:9px;padding:7px 12px;background:#211b31;color:var(--text);font-weight:700;cursor:pointer}
-.saved-show-toggle.active{background:linear-gradient(135deg,#7650d2,var(--accent));color:#fff;border-color:transparent}
+.saved-show-toggle{appearance:none;border:1px solid #000;border-radius:9px;padding:7px 12px;background:#516066;color:#fff;font-weight:700;cursor:pointer}
+.saved-show-toggle.active{background:#66757b;outline:2px solid #f4f4f4;outline-offset:-4px}
 .saved-row.with-thumb{flex-direction:column;align-items:stretch}
 .saved-thumb{display:block;width:100%;height:auto;min-height:90px;border-radius:10px;background:#3a3a3a}
-.game-team-toggle{display:block;width:100%;margin:10px 0 0;appearance:none;border:1px solid var(--line);border-radius:13px;padding:9px 6px;background:#211b31;color:var(--text);font-weight:700;cursor:pointer}
-.game-team-toggle.active{background:linear-gradient(135deg,#7650d2,var(--accent));color:#fff;border-color:transparent}
+.game-team-toggle{display:block;width:100%;margin:10px 0 0;appearance:none;border:1px solid #000;border-radius:9px;padding:9px 6px;background:#516066;color:#fff;font-weight:700;cursor:pointer}
+.game-team-toggle.active{background:#66757b;outline:2px solid #f4f4f4;outline-offset:-4px}
 .game-team-toggle[hidden]{display:none}

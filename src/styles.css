@@ -80,7 +80,7 @@ body.simple-mode [data-export="full"]{display:none!important}
 .saved-date{color:var(--muted);font-size:11px}
 .saved-row button{appearance:none;border:0;border-radius:9px;padding:6px 10px;background:#516066;color:#fff;font-size:12px;font-weight:700;cursor:pointer}
 
-.slot.multi-slot>.multi-role-slot.combo-slot{display:flex;grid-template-columns:none;flex-wrap:wrap;align-items:center;justify-content:center;align-content:center;gap:2px 3px;padding:9%}
+.slot.multi-slot>.multi-role-slot.combo-slot{display:flex;grid-template-columns:none;flex-wrap:wrap;align-items:center;justify-content:center;align-content:center;gap:2px 3px;padding:6px}
 .slot.multi-slot>.multi-role-slot.combo-slot .multi-role-item{width:31%;flex:0 0 auto}
 .combo-sep{color:#fff;font-size:11px;font-weight:700}
 .combo-panel{margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid var(--line)}
